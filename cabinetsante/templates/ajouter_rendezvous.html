@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Nouveau Rendez-vous - CabinetSanté{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <a href="{% url 'dashboard' %}" class="text-sm text-medical-secondaire hover:underline font-medium mb-4 inline-block">
+        <i class="fa-solid fa-arrow-left mr-1"></i> Retour à l'agenda
+    </a>
+
+    <div class="bg-white rounded-xl border border-slate-100 shadow-md overflow-hidden">
+        <div class="px-6 py-4 bg-slate-50 border-b border-slate-100">
+            <h1 class="text-xl font-bold text-medical-primaire">Planifier une consultation</h1>
+            <p class="text-xs text-slate-500 mt-0.5">Attribuez une plage horaire à un patient enregistré.</p>
+        </div>
+
+        <form method="POST" class="p-6 space-y-5">
+            {% csrf_token %}
+
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase">Sélectionner le Patient</label>
+                <select name="patient_id" required class="w-full mt-1 border border-slate-300 rounded-lg p-2 text-sm focus:ring-medical-secondaire bg-white">
+                    <option value="" disabled selected>-- Choisissez un patient --</option>
+                    {% for patient in patients %}
+                        <option value="{{ patient.id }}">
+                            {{ patient.utilisateur.get_full_name }} (Dossier : {{ patient.numero_dossier }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase">Date & Heure de la consultation</label>
+                    <input type="datetime-local" name="date_heure" required class="w-full mt-1 border border-slate-300 rounded-lg p-2 text-sm focus:ring-medical-secondaire">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase">Statut</label>
+                    <select name="statut" class="w-full mt-1 border border-slate-300 rounded-lg p-2 text-sm focus:ring-medical-secondaire bg-white">
+                        <option value="ATTENTE" selected>En attente</option>
+                        <option value="CONFIRME">Confirmé</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex justify-end space-x-3 pt-4 border-t mt-6">
+                <a href="{% url 'dashboard' %}" class="px-4 py-2 border rounded-lg text-sm text-slate-600 hover:bg-slate-50">Annuler</a>
+                <button type="submit" class="px-4 py-2 bg-medical-primaire hover:bg-slate-800 text-white font-semibold text-sm rounded-lg transition">
+                    <i class="fa-solid fa-calendar-plus mr-1"></i> Confirmer le RDV
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

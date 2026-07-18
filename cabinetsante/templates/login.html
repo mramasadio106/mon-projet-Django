@@ -1,0 +1,48 @@
+{# Héritage de la structure de base (navbar, footer, tailwind) #}
+{% extends 'base.html' %}
+
+{% block title %}Connexion - CabinetSanté{% endblock %}
+
+{% block content %}
+<div class="min-h-[70vh] flex flex-col justify-center items-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full space-y-8 bg-white p-8 rounded-xl border border-slate-100 shadow-md">
+        
+        <div class="text-center">
+            <h2 class="mt-6 text-3xl font-extrabold text-medical-primaire">Connexion à votre espace</h2>
+            <p class="mt-2 text-sm text-slate-500">Veuillez saisir vos identifiants professionnels</p>
+        </div>
+
+        {# Formulaire POST sécurisé via le jeton CSRF obligatoire de Django #}
+        <form class="mt-8 space-y-6" method="POST">
+            {% csrf_token %}
+            
+            {# FORCE LA REDIRECTION VERS LE DASHBOARD APRES LA CONNEXION #}
+            <input type="hidden" name="next" value="/dashboard/">
+            
+            <div class="rounded-md shadow-xs space-y-4">
+                <div>
+                    <label for="username" class="block text-sm font-medium text-slate-700">Nom d'utilisateur</label>
+                    <input id="username" name="username" type="text" required class="appearance-none rounded-lg relative block w-full px-3 py-2 border border-slate-300 placeholder-slate-400 text-slate-900 focus:outline-hidden focus:ring-medical-secondaire focus:border-medical-secondaire text-sm mt-1" placeholder="ex: dr_diop">
+                </div>
+                
+                <div>
+                    <label for="password" class="block text-sm font-medium text-slate-700">Mot de passe</label>
+                    <input id="password" name="password" type="password" required class="appearance-none rounded-lg relative block w-full px-3 py-2 border border-slate-300 placeholder-slate-400 text-slate-900 focus:outline-hidden focus:ring-medical-secondaire focus:border-medical-secondaire text-sm mt-1" placeholder="••••••••">
+                </div>
+            </div>
+
+            {% if error %}
+            <div class="bg-red-50 border border-red-200 text-medical-alerte text-sm p-3 rounded-lg flex items-center">
+                <i class="fa-solid fa-triangle-exclamation mr-2"></i> {{ error }}
+            </div>
+            {% endif %}
+
+            <div>
+                <button type="submit" class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-medical-primaire hover:bg-slate-800 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-medical-primaire transition">
+                    <i class="fa-solid fa-lock mr-2 mt-0.5"></i> Se connecter
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
